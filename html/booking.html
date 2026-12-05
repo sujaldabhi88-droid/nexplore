@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Booking - VeLora Travels</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="nav"><span>Nexplore</span> Travels</b>
+        <div><a href="/html/index.html">Home</a><a href="./packages.html">Packages</a><a href="../html/hotels.html">Hotels</a><a
+                href="../html/hotels.html" class="active">My Booking</a></div>
+    </div>
+    <div class="wrap">
+        <div class="card">
+            <h2>✈️ Book Your Trip</h2>
+            <p class="sub" id="bookInfo">Select Package & Fill Details</p>
+            <select id="bPkg"></select>
+            <input id="bName" placeholder="Full Name"><input id="bPhone" placeholder="Phone Number"><input id="bEmail"
+                placeholder="Email">
+            <div class="row"><input type="date" id="bDate"><select id="bPersons">
+                    <option>1 Person</option>
+                    <option>2 Persons</option>
+                    <option>3 Persons</option>
+                    <option>4 Persons</option>
+                    <option>5+ Persons</option>
+                </select></div>
+            <select id="bHotel">
+                <option>Without Hotel - Only Tour</option>
+                <option>3 Star Hotel - + ₹2,000 / person</option>
+                <option>4 Star Hotel - + ₹4,000 / person</option>
+                <option>5 Star Hotel - + ₹7,000 / person</option>
+            </select>
+            <h3>Payment Method</h3>
+            <div class="paybox"><label><input type="radio" name="bPay" value="UPI" checked><span>📱
+                        UPI</span></label><label><input type="radio" name="bPay" value="Card"><span>💳
+                        Card</span></label><label><input type="radio" name="bPay" value="Pay Later"><span>🏛️ Pay
+                        Later</span></label></div><input id="bUpi" placeholder="Enter UPI ID - e.g. name@okhdfc">
+            <div class="price-box" id="priceBox"></div>
+            <button class="btn btn-o" style="width:100%" onclick="confirmBooking()">Confirm & Pay →</button>
+        </div>
+        <h2 style="margin-top:20px">🎫 My Bookings</h2>
+        <div id="myBookings"></div>
+    </div>
+    <div class="modal" id="receiptModal">
+        <div class="receipt">
+            <h3>✈️ VeLora Travels</h3>
+            <p style="text-align:center;font-size:13px;color:#777">Ticket / Receipt • Thank You!</p>
+            <hr>
+            <p id="receiptHead"></p>
+            <table id="receiptTable"></table>
+            <hr>
+            <div id="receiptTotal"></div>
+            <p id="receiptFoot" style="text-align:center;margin-top:10px;font-size:13px;color:#555"></p><button
+                class="btn btn-o" style="width:100%;margin-top:12px" onclick="window.print()">🖨️ Print
+                Ticket</button><button class="btn" style="width:100%;margin-top:8px"
+                onclick="closeReceipt()">Close</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+    <script>setupBookingPage();</script>
+</body>
+
+</html>
